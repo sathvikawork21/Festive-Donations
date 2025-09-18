@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Festival Donation</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Fade-in animation when coming back */
+    body.fadein {
+      animation: fadeBody 0.8s ease;
+    }
+    @keyframes fadeBody {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Welcome Page -->
+  <div class="page fade-in show" id="welcomePage">
+    <h1 class="title">Festival Donation</h1>
+    <img src="photo.jpg" alt="Goddess" class="goddess-img">
+    <p class="subtitle">🙏 Blessings of the Goddess 🙏</p>
+    <button class="main-btn pulse" onclick="showDonationForm()">Proceed to Donation</button>
+  </div>
+
+  <!-- Donation Page -->
+  <div class="page fade-in" id="donationPage" style="display:none;">
+    <h2 class="title">Make a Donation</h2>
+    <p class="subtitle">Scan the QR and fill your details</p>
+
+    <div class="donation-box">
+      <img src="myqr.jpg" alt="UPI QR Code" class="qr">
+
+      <form id="donationForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="10-digit number">
+
+        <label for="amount">Amount (₹)</label>
+        <input type="number" id="amount" name="amount" required>
+
+        <button type="submit" class="main-btn">Submit Donation</button>
+      </form>
+    </div>
+
+    <!-- ✅ Collapsible donors section -->
+    <button id="viewDonorsBtn" class="main-btn" onclick="viewDonors()">View Donors</button>
+    <div id="donorList" class="donor-list" style="display:none; margin-top:20px; max-height:0;"></div>
+
+    <p id="responseMessage"></p>
+    <button class="secondary-btn" onclick="goBack()">⬅ Back</button>
+  </div>
+
+  <!-- Loader -->
+  <div id="loader" class="loader-overlay" style="display:none;">
+    <div class="spinner"></div>
+    <p>Processing your donation...</p>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Detect if user is returning from confirmation
+    if (window.location.search.includes("from=confirmation")) {
+      document.body.classList.add("fadein");
+    }
+  </script>
+</body>
+</html>
